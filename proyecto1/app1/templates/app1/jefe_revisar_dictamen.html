@@ -106,6 +106,59 @@
             </p>
         </div>
 
+                <!-- DATOS DE LA SOLICITUD Y DOCUMENTACIÓN ASOCIADA -->
+        <div class="card-homolotec shadow-sm p-4 mb-4 text-start">
+            <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">Información y documentación</h5>
+            
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <small class="text-muted d-block" style="font-size: 0.8rem;">Alumno</small>
+                    <span class="fw-bold text-dark">{{ solicitud.alumno.nombre_apellido }} (DNI: {{ solicitud.alumno.dni }})</span>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block" style="font-size: 0.8rem;">Institución de origen</small>
+                    <span class="fw-bold text-dark">{{ solicitud.institucion_origen }}</span>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block" style="font-size: 0.8rem;">Carrera de origen</small>
+                    <span class="fw-bold text-dark">{{ solicitud.carrera_origen }}</span>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block" style="font-size: 0.8rem;">Observaciones del alumno</small>
+                    <span class="text-dark">{{ solicitud.observaciones_alumno|default:"Sin observaciones" }}</span>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-3" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                <small class="text-muted fw-bold d-block mb-2" style="font-size: 0.8rem;">DOCUMENTACIÓN EVALUADA</small>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if solicitud.analitico_pdf %}
+                        <a href="{{ solicitud.analitico_pdf.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            📄 Certificado analítico (PDF)
+                        </a>
+                    {% else %}
+                        <span class="badge bg-light text-muted border py-2">Sin analítico adjunto</span>
+                    {% endif %}
+
+                    {% if solicitud.programa_origen_pdf %}
+                        <a href="{{ solicitud.programa_origen_pdf.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            📄 Programa de origen (PDF)
+                        </a>
+                    {% else %}
+                        <span class="badge bg-light text-muted border py-2">Sin programa de origen</span>
+                    {% endif %}
+
+                    {% if materia_solicitada.programa_institucional and materia_solicitada.programa_institucional.archivo_pdf %}
+                        <a href="{{ materia_solicitada.programa_institucional.archivo_pdf.url }}" target="_blank" class="btn btn-sm btn-outline-teal">
+                            📄 Programa institucional ({{ materia_solicitada.programa_institucional.año_vigencia }})
+                        </a>
+                    {% else %}
+                        <span class="badge bg-light text-muted border py-2">Sin programa institucional</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
         <form method="POST">
             {% csrf_token %}
 
@@ -141,7 +194,7 @@
                 </div>
 
                 <!-- SECCIÓN: ACCIÓN DEL JEFE DE CARRERA -->
-                <h5 class="fw-bold text-dark mb-3">Acción del Jefe de Carrera</h5>
+                <h5 class="fw-bold text-dark mb-3">Revisión del dictamen</h5>
 
                 <div class="row g-3 mb-4">
                     <div class="col-12 col-md-6">

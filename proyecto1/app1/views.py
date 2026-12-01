@@ -134,15 +134,32 @@ def nueva_solicitud(request):
         observaciones = request.POST.get('observaciones', '')
         materias_seleccionadas = request.POST.getlist('materias')
 
+        # Recibimos los archivos PDF adjuntos (RN-04)
+        analitico_pdf = request.FILES.get('analitico_pdf')
+        programa_origen_pdf = request.FILES.get('programa_origen_pdf')
+
+        # Flujo alternativo 8 b: Archivo inválido (validar formato .pdf)
+        if analitico_pdf and not analitico_pdf.name.lower().endswith('.pdf'):
+            messages.error(request, 'El Certificado Analítico debe ser un archivo en formato PDF.')
+            return render(request, 'app1/nueva_solicitud.html', {'materias_disponibles': Materia.objects.all()})
+
+        if programa_origen_pdf and not programa_origen_pdf.name.lower().endswith('.pdf'):
+            messages.error(request, 'El Programa de la materia de origen debe ser un archivo en formato PDF.')
+            return render(request, 'app1/nueva_solicitud.html', {'materias_disponibles': Materia.objects.all()})
+
+        # Generación de número de trámite único (RN-02)
         año_actual = datetime.datetime.now().year
         total_anteriores = SolicitudHomologacion.objects.count() + 1
         numero_tramite = f"HOM-{año_actual}-{total_anteriores:04d}"
 
+        # Guardamos la solicitud con la documentación digital (Pasos 9 y 10)
         solicitud = SolicitudHomologacion.objects.create(
             numero_tramite=numero_tramite,
             alumno=perfil,
             institucion_origen=institucion_origen,
             carrera_origen=carrera_origen,
+            analitico_pdf=analitico_pdf,
+            programa_origen_pdf=programa_origen_pdf,
             observaciones_alumno=observaciones,
             estado='PENDIENTE_PRESENTACION'
         )
@@ -153,6 +170,14 @@ def nueva_solicitud(request):
                     solicitud=solicitud,
                     materia_id=materia_id
                 )
+
+        # Paso 11 del caso de uso: Notificación por correo al alumno
+        correo_destino = perfil.user.email if (perfil.user and perfil.user.email) else 'alumno'
+        print("==========================================")
+        print(f"📧 CORREO DE CONFIRMACIÓN ENVIADO A: {correo_destino}")
+        print(f"Trámite: {numero_tramite} registrado exitosamente.")
+        print("Estado: Pendiente de presentación en Secretaría.")
+        print("==========================================")
 
         return redirect('solicitud_confirmacion', solicitud_id=solicitud.id)
 
@@ -175,6 +200,19 @@ def detalle_solicitud(request, solicitud_id):
         solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
     return render(request, 'app1/detalle_solicitud.html', {'solicitud': solicitud})
 
+@login_required(login_url='index')
+def descargar_formulario_pdf(request, solicitud_id):
+    if request.user.perfil.rol == 'ALUMNO':
+        solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id, alumno=request.user.perfil)
+    else:
+        solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
+
+    materias_solicitadas = solicitud.materias_solicitadas.all()
+    contexto = {
+        'solicitud': solicitud,
+        'materias_solicitadas': materias_solicitadas,
+    }
+    return render(request, 'app1/formulario_oficial_pdf.html', contexto)
 
 # ========================================================
 # CU001: ACTIVACIÓN DE CUENTA
@@ -205,6 +243,12 @@ def activar_cuenta(request):
         except PerfilUsuario.DoesNotExist:
             messages.error(request, 'No fue posible verificar tu identidad con el DNI ingresado. Comunicate con Secretaría.')
             return render(request, 'app1/activar_cuenta.html')
+
+        # Verificación de datos personales (Flujo 4 a del caso de uso)
+        if perfil.fecha_nacimiento and fecha_nacimiento:
+            if str(perfil.fecha_nacimiento) != str(fecha_nacimiento):
+                messages.error(request, 'Los datos personales ingresados no coinciden con la información registrada. Verificá los datos o comunicate con Secretaría.')
+                return render(request, 'app1/activar_cuenta.html')
 
         if perfil.cuenta_activada:
             messages.error(request, 'Esta cuenta ya se encuentra activada. Podés iniciar sesión directamente.')
@@ -345,10 +389,19 @@ def secretaria_recibir(request, solicitud_id=None):
         except SolicitudHomologacion.DoesNotExist:
             messages.error(request, f'No se encontró ningún trámite con el número "{numero_tramite}".')
 
-    # Si Secretaría confirma la recepción de los documentos
+    # Si Secretaría confirma la recepción de los documentos (Pasos 7, 8, 9 y 10)
     if request.method == 'POST' and solicitud:
         solicitud.estado = 'DOCUMENTACION_RECIBIDA'
         solicitud.save()
+
+        # Paso 10 del CU003: Notificación por correo al alumno
+        correo_alumno = solicitud.alumno.user.email if (solicitud.alumno.user and solicitud.alumno.user.email) else 'alumno'
+        print("==========================================")
+        print(f"📧 EMAIL DE ACTUALIZACIÓN ENVIADO A: {correo_alumno}")
+        print(f"Trámite #{solicitud.numero_tramite}: Documentación recibida y verificada por Secretaría.")
+        print("Nuevo estado: DOCUMENTACION_RECIBIDA. El trámite continúa a la etapa académica.")
+        print("==========================================")
+
         messages.success(request, f'¡Recepción confirmada! El trámite #{solicitud.numero_tramite} pasó a estado "Documentación recibida".')
         return redirect('secretaria_solicitudes')
 
@@ -366,7 +419,7 @@ def jefe_pendientes(request):
     perfil = request.user.perfil
     
     solicitudes = SolicitudHomologacion.objects.filter(
-        estado__in=['DOCUMENTACION_RECIBIDA', 'PENDIENTE_PRESENTACION', 'PROFESOR_ASIGNADO']
+        estado__in=['DOCUMENTACION_RECIBIDA', 'PROFESOR_ASIGNADO']
     ).order_by('-fecha_actualizacion')
 
     if perfil.carrera:
@@ -458,6 +511,26 @@ def jefe_asignar(request, solicitud_id):
         if todas_completas:
             solicitud.estado = 'PROFESOR_ASIGNADO'
             solicitud.save()
+
+            # Notificación por correo al/los profesor/es asignado/s
+            profesores_notificados = set()
+            for ms in solicitud.materias_solicitadas.all():
+                prof = ms.profesor_evaluador
+                if prof and prof.id not in profesores_notificados:
+                    profesores_notificados.add(prof.id)
+                    correo_prof = prof.user.email if (prof.user and prof.user.email) else prof.nombre_apellido
+                    print("==========================================")
+                    print(f"📧 EMAIL ENVIADO AL PROFESOR: {correo_prof}")
+                    print(f"Tenés una nueva solicitud asignada para evaluar: #{solicitud.numero_tramite}")
+                    print("==========================================")
+
+            # Notificación por correo al alumno
+            correo_alumno = solicitud.alumno.user.email if (solicitud.alumno.user and solicitud.alumno.user.email) else solicitud.alumno.nombre_apellido
+            print("==========================================")
+            print(f"📧 EMAIL ENVIADO AL ALUMNO: {correo_alumno}")
+            print(f"Tu solicitud #{solicitud.numero_tramite} ya tiene profesor asignado para evaluación.")
+            print("==========================================")
+
             messages.success(request, f'¡Asignación guardada con éxito! La solicitud #{solicitud.numero_tramite} fue asignada a los profesores evaluadores.')
         else:
             messages.info(request, f'Se guardaron las asignaciones parciales para la solicitud #{solicitud.numero_tramite}.')
@@ -617,6 +690,10 @@ def profesor_evaluar(request, materia_solicitada_id):
         profesor_evaluador=request.user.perfil
     )
     solicitud = materia_solicitada.solicitud
+     # Apenas el profesor abre la solicitud para evaluarla, pasa a "En evaluación"
+    if solicitud.estado == 'PROFESOR_ASIGNADO':
+        solicitud.estado = 'EN_EVALUACION'
+        solicitud.save()
 
     if request.method == 'POST':
         resultado = request.POST.get('resultado')
@@ -632,6 +709,21 @@ def profesor_evaluar(request, materia_solicitada_id):
             # La solicitud pasa a "Evaluación finalizada" para que la revise el Jefe de Carrera
             solicitud.estado = 'EVALUACION_FINALIZADA'
             solicitud.save()
+            
+                        # Notificación por correo al Jefe de Carrera (CU005 Paso 12)
+            jefe = PerfilUsuario.objects.filter(rol='JEFE_CARRERA').first()
+            correo_jefe = jefe.user.email if (jefe and jefe.user) else 'Jefe de Carrera'
+            print("==========================================")
+            print(f"📧 EMAIL ENVIADO AL JEFE DE CARRERA: {correo_jefe}")
+            print(f"El profesor {request.user.perfil.nombre_apellido} finalizó la evaluación de #{solicitud.numero_tramite}. Dictamen listo para revisar.")
+            print("==========================================")
+
+            # Notificación por correo al Alumno
+            correo_alumno = solicitud.alumno.user.email if (solicitud.alumno.user and solicitud.alumno.user.email) else solicitud.alumno.nombre_apellido
+            print("==========================================")
+            print(f"📧 EMAIL ENVIADO AL ALUMNO: {correo_alumno}")
+            print(f"Tu solicitud #{solicitud.numero_tramite} cambió de estado a: Evaluación finalizada.")
+            print("==========================================")
 
             messages.success(request, f'¡Dictamen registrado con éxito para {materia_solicitada.materia.nombre}! Se notificó al Jefe de Carrera.')
             return redirect('profesor_inicio')
@@ -693,6 +785,13 @@ def profesor_corregir(request, materia_solicitada_id):
             # Al reenviar vuelve a revisión del Jefe de Carrera
             solicitud.estado = 'EVALUACION_FINALIZADA'
             solicitud.save()
+            
+            jefe = PerfilUsuario.objects.filter(rol='JEFE_CARRERA').first()
+            correo_jefe = jefe.user.email if (jefe and jefe.user) else 'Jefe de Carrera'
+            print("==========================================")
+            print(f"📧 EMAIL ENVIADO AL JEFE DE CARRERA: {correo_jefe}")
+            print(f"El profesor {request.user.perfil.nombre_apellido} corrigió y reenvió el dictamen de #{solicitud.numero_tramite}.")
+            print("==========================================")
 
             messages.success(request, f'¡Dictamen corregido y reenviado al Jefe de Carrera!')
             return redirect('profesor_inicio')
@@ -701,7 +800,7 @@ def profesor_corregir(request, materia_solicitada_id):
         'materia_solicitada': materia_solicitada,
         'solicitud': solicitud,
     }
-    return render(request, 'app1/profesor_correcciones.html', contexto)
+    return render(request, 'app1/profesor_evaluar.html', contexto)
 
 
 @login_required(login_url='index')
@@ -776,6 +875,15 @@ def secretaria_registrar_resolucion(request, solicitud_id):
         else:
             solicitud.estado = 'HOMOLOGACION_RECHAZADA'
         solicitud.save()
+        
+        # Paso 9 del CU007: Notificación por correo al alumno con la resolución final
+        correo_alumno = solicitud.alumno.user.email if (solicitud.alumno.user and solicitud.alumno.user.email) else solicitud.alumno.nombre_apellido
+        resultado_texto = "HOMOLOGACIÓN APROBADA" if es_aprobada else "HOMOLOGACIÓN RECHAZADA"
+        print("==========================================")
+        print(f"📧 EMAIL ENVIADO AL ALUMNO: {correo_alumno}")
+        print(f"Resolución final de tu trámite #{solicitud.numero_tramite}: {resultado_texto}.")
+        print("==========================================")    
+        
 
         # Muestra la Pantalla 12 ter (Resolución registrada con éxito)
         contexto_exito = {

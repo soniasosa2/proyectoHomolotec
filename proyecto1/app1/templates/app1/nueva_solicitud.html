@@ -64,7 +64,15 @@
         </div>
 
         <div class="card-homolotec shadow-sm text-start">
-            <form method="POST" action="{% url 'nueva_solicitud' %}">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger py-2 mb-3" style="font-size: 0.9rem;" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'nueva_solicitud' %}" enctype="multipart/form-data">
                 {% csrf_token %}
 
                 <!-- SECCIÓN 1: DATOS DE ORIGEN -->
@@ -105,7 +113,27 @@
 
                 <hr class="my-4 text-muted opacity-25">
 
-                <!-- SECCIÓN 3: INFORMACIÓN ADICIONAL -->
+                <!-- SECCIÓN 3: DOCUMENTACIÓN DIGITAL ADJUNTA (PDF) -->
+                <h5 class="fw-bold text-dark mb-1">3. Documentación digital adjunta</h5>
+                <p class="text-muted mb-3" style="font-size: 0.85rem;">Adjuntá los documentos requeridos en formato PDF (máx. 10MB).</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="font-size: 0.9rem;">Certificado Analítico (PDF)</label>
+                        <input type="file" name="analitico_pdf" class="form-control" accept=".pdf">
+                        <small class="text-muted" style="font-size: 0.8rem;">Emitido por la institución de origen.</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="font-size: 0.9rem;">Programa de la materia de origen (PDF)</label>
+                        <input type="file" name="programa_origen_pdf" class="form-control" accept=".pdf">
+                        <small class="text-muted" style="font-size: 0.8rem;">Programa analítico foliado/legalizado.</small>
+                    </div>
+                </div>
+
+                <hr class="my-4 text-muted opacity-25">
+
+
+                <!-- SECCIÓN 4: INFORMACIÓN ADICIONAL -->
                 <h5 class="fw-bold text-dark mb-3">3. Información adicional</h5>
                 <div class="mb-4">
                     <label class="form-label">Observaciones</label>

@@ -222,8 +222,8 @@
                             <p class="text-muted mb-3" style="font-size: 0.8rem;">
                                 Descargalo, imprimilo, firmalo y presentalo en Secretaría junto a tu analítico y programas.
                             </p>
-                            <a href="#" class="btn btn-sm btn-teal w-100">
-                                Descargar Formulario PDF
+                            <a href="{% url 'descargar_formulario_pdf' solicitud.id %}" target="_blank" class="btn btn-sm btn-teal w-100">
+                                📄 Descargar Formulario Oficial (PDF)
                             </a>
                         </div>
                     {% endif %}

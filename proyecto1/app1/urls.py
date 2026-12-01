@@ -2,7 +2,7 @@ from django.urls import path
 from app1 import views
 
 urlpatterns = [
-    
+    # Página pública institucional (Landing Page y Contacto)
     path('', views.landing, name='landing'),
     path('login/', views.index, name='login'),
     path('cerrar-sesion/', views.cerrar_sesion, name='cerrar_sesion'),
@@ -13,6 +13,7 @@ urlpatterns = [
     path('nueva-solicitud/', views.nueva_solicitud, name='nueva_solicitud'),
     path('solicitud-confirmacion/<int:solicitud_id>/', views.solicitud_confirmacion, name='solicitud_confirmacion'),
     path('solicitud/<int:solicitud_id>/', views.detalle_solicitud, name='detalle_solicitud'),
+    path('solicitud/<int:solicitud_id>/formulario-pdf/', views.descargar_formulario_pdf, name='descargar_formulario_pdf'),
     
     # Secretaría
     path('secretaria/', views.secretaria_dashboard, name='secretaria_dashboard'),
