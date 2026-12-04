@@ -24,6 +24,7 @@ urlpatterns = [
     path('secretaria/resolucion/<int:solicitud_id>/', views.secretaria_registrar_resolucion, name='secretaria_registrar_resolucion'),
     
     # Jefe de Carrera (CU004, CU006, CU008)
+        path('jefe-carrera/inicio/', views.jefe_inicio, name='jefe_inicio'),
     path('jefe-carrera/', views.jefe_pendientes, name='jefe_pendientes'),
     path('jefe-carrera/asignar/<int:solicitud_id>/', views.jefe_asignar, name='jefe_asignar'),
     path('jefe-carrera/revisar-dictamenes/', views.jefe_dictamenes, name='jefe_dictamenes'),

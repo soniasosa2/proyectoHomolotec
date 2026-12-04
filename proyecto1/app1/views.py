@@ -40,7 +40,7 @@ def index(request):
         elif request.user.perfil.rol == 'SECRETARIA':
             return redirect('secretaria_dashboard')
         elif request.user.perfil.rol == 'JEFE_CARRERA':
-            return redirect('jefe_pendientes')
+            return redirect('jefe_inicio')
         elif request.user.perfil.rol == 'PROFESOR':
             return redirect('profesor_inicio')
 
@@ -59,7 +59,7 @@ def index(request):
                 elif user.perfil.rol == 'SECRETARIA':
                     return redirect('secretaria_dashboard')
                 elif user.perfil.rol == 'JEFE_CARRERA':
-                    return redirect('jefe_pendientes')
+                    return redirect('jefe_inicio')
                 elif user.perfil.rol == 'PROFESOR':
                     return redirect('profesor_inicio')
             return redirect('index')
@@ -410,6 +410,31 @@ def secretaria_recibir(request, solicitud_id=None):
 # ========================================================
 # MÓDULO JEFE DE CARRERA (CU004, CU006, CU008)
 # ========================================================
+@login_required(login_url='index')
+def jefe_inicio(request):
+    if request.user.perfil.rol != 'JEFE_CARRERA':
+        return redirect('index')
+
+    perfil = request.user.perfil
+    solicitudes = SolicitudHomologacion.objects.all().order_by('-fecha_actualizacion')
+
+    if perfil.carrera:
+        solicitudes = solicitudes.filter(
+            Q(alumno__carrera=perfil.carrera) | Q(materias_solicitadas__materia__carrera=perfil.carrera)
+        ).distinct()
+
+    pendientes_asignar = solicitudes.filter(estado='DOCUMENTACION_RECIBIDA').count()
+    dictamenes_revisar = solicitudes.filter(estado='EVALUACION_FINALIZADA').count()
+    finalizadas = solicitudes.filter(estado__in=['DICTAMEN_APROBADO', 'HOMOLOGACION_APROBADA', 'HOMOLOGACION_RECHAZADA']).count()
+
+    contexto = {
+        'perfil': perfil,
+        'pendientes_asignar': pendientes_asignar,
+        'dictamenes_revisar': dictamenes_revisar,
+        'finalizadas': finalizadas,
+        'solicitudes_recientes': solicitudes[:5],
+    }
+    return render(request, 'app1/jefe_inicio.html', contexto)
 
 @login_required(login_url='index')
 def jefe_pendientes(request):

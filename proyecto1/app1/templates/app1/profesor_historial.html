@@ -67,12 +67,7 @@
 
     <!-- MENÚ LATERAL DEL PROFESOR -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link">Inicio</a>
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link">Solicitudes asignadas</a>
-            <a href="{% url 'profesor_correcciones' %}" class="sidebar-link">Correcciones</a>
-            <a href="{% url 'profesor_historial' %}" class="sidebar-link active">Historial</a>
-        </div>
+        {% include 'app1/_sidebar.html' with activo='historial' %}
     </div>
 
     <!-- CONTENIDO: HISTORIAL DE EVALUACIONES (PANTALLA 10 QUATER) -->

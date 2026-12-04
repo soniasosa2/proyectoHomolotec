@@ -1,0 +1,45 @@
+<div class="sidebar-nav shadow-sm">
+    
+    <!-- BOTÓN HAMBURGUESA MINIMALISTA (Solo visible cuando se achica la pantalla) -->
+    <div class="d-flex d-lg-none justify-content-between align-items-center px-2">
+        <span class="fw-semibold text-secondary" style="font-size: 0.9rem;">Menú</span>
+        <button class="btn border-0 p-1 text-dark lh-1" 
+                type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#menuLateralHomolotec" 
+                aria-expanded="false" 
+                aria-label="Abrir menú">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </div>
+
+    <!-- LINKS DEL MENÚ -->
+    <div class="collapse d-lg-block mt-2 mt-lg-0" id="menuLateralHomolotec">
+
+        {% if request.user.perfil.rol == 'ALUMNO' %}
+            <a href="{% url 'panel_alumno' %}" class="sidebar-link {% if activo == 'inicio' %}active{% endif %}">Inicio</a>
+            <a href="{% url 'nueva_solicitud' %}" class="sidebar-link {% if activo == 'nueva' %}active{% endif %}">Nueva solicitud</a>
+            <a href="{% url 'mis_solicitudes' %}" class="sidebar-link {% if activo == 'solicitudes' %}active{% endif %}">Mis solicitudes</a>
+
+        {% elif request.user.perfil.rol == 'SECRETARIA' %}
+            <a href="{% url 'secretaria_dashboard' %}" class="sidebar-link {% if activo == 'inicio' %}active{% endif %}">Inicio</a>
+            <a href="{% url 'secretaria_recibir' %}" class="sidebar-link {% if activo == 'recibir' %}active{% endif %}">Recibir solicitud</a>
+            <a href="{% url 'secretaria_resoluciones' %}" class="sidebar-link {% if activo == 'resoluciones' %}active{% endif %}">Registrar resolución</a>
+            <a href="{% url 'secretaria_solicitudes' %}" class="sidebar-link {% if activo == 'solicitudes' %}active{% endif %}">Solicitudes</a>
+            <a href="{% url 'programas_listado' %}" class="sidebar-link {% if activo == 'programas' %}active{% endif %}">Programas académicos</a>
+
+        {% elif request.user.perfil.rol == 'JEFE_CARRERA' %}
+            <a href="{% url 'jefe_inicio' %}" class="sidebar-link {% if activo == 'inicio' %}active{% endif %}">Inicio</a>
+            <a href="{% url 'jefe_pendientes' %}" class="sidebar-link {% if activo == 'pendientes' %}active{% endif %}">Pendientes</a>
+            <a href="{% url 'jefe_dictamenes' %}" class="sidebar-link {% if activo == 'dictamenes' %}active{% endif %}">Revisar dictámenes</a>
+            <a href="{% url 'programas_listado' %}" class="sidebar-link {% if activo == 'programas' %}active{% endif %}">Programas académicos</a>
+            <a href="{% url 'jefe_historial' %}" class="sidebar-link {% if activo == 'historial' %}active{% endif %}">Historial</a>
+
+        {% elif request.user.perfil.rol == 'PROFESOR' %}
+            <a href="{% url 'profesor_inicio' %}" class="sidebar-link {% if activo == 'inicio' %}active{% endif %}">Inicio</a>
+            <a href="{% url 'profesor_correcciones' %}" class="sidebar-link {% if activo == 'correcciones' %}active{% endif %}">Correcciones</a>
+            <a href="{% url 'profesor_historial' %}" class="sidebar-link {% if activo == 'historial' %}active{% endif %}">Historial</a>
+        {% endif %}
+
+    </div>
+</div>

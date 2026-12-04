@@ -79,27 +79,7 @@
 
     <!-- MENÚ LATERAL: Cambia según el rol -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            {% if request.user.perfil.rol == 'ALUMNO' %}
-                <a href="{% url 'panel_alumno' %}" class="sidebar-link">Inicio</a>
-                <a href="{% url 'nueva_solicitud' %}" class="sidebar-link">Nueva solicitud</a>
-                <a href="{% url 'mis_solicitudes' %}" class="sidebar-link">Mis solicitudes</a>
-            {% elif request.user.perfil.rol == 'SECRETARIA' %}
-                <a href="{% url 'secretaria_solicitudes' %}" class="sidebar-link">Inicio</a>
-                <a href="{% url 'secretaria_recibir' %}" class="sidebar-link">Recibir solicitud</a>
-                <a href="#" class="sidebar-link">Registrar resolución</a>
-                <a href="{% url 'secretaria_solicitudes' %}" class="sidebar-link active">Solicitudes</a>
-               {% elif request.user.perfil.rol == 'JEFE_CARRERA' %}
-                <a href="{% url 'jefe_pendientes' %}" class="sidebar-link">Pendientes</a>
-                <a href="{% url 'jefe_dictamenes' %}" class="sidebar-link">Revisar dictámenes</a>
-                <a href="{% url 'jefe_historial' %}" class="sidebar-link active">Historial</a>
-                {% elif request.user.perfil.rol == 'PROFESOR' %}
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link">Inicio</a>
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link">Solicitudes asignadas</a>
-            <a href="{% url 'profesor_correcciones' %}" class="sidebar-link">Correcciones</a>
-             <a href="{% url 'profesor_historial' %}" class="sidebar-link active">Historial</a>
-            {% endif %}
-        </div>
+        {% include 'app1/_sidebar.html' %}
     </div>
 
     <!-- FICHA DEL TRÁMITE -->
@@ -215,17 +195,46 @@
 
                     <!-- El formulario descargable solo lo ve el Alumno -->
                     {% if request.user.perfil.rol == 'ALUMNO' %}
-                        <div class="p-3 rounded-3" style="background-color: #e6f4f2; border: 1px solid #bfe3de;">
-                            <h6 class="fw-bold mb-1" style="color: #107c72; font-size: 0.9rem;">
-                                Formulario oficial de homologación
-                            </h6>
-                            <p class="text-muted mb-3" style="font-size: 0.8rem;">
-                                Descargalo, imprimilo, firmalo y presentalo en Secretaría junto a tu analítico y programas.
-                            </p>
-                            <a href="{% url 'descargar_formulario_pdf' solicitud.id %}" target="_blank" class="btn btn-sm btn-teal w-100">
-                                📄 Descargar Formulario Oficial (PDF)
-                            </a>
-                        </div>
+                        {% if solicitud.estado == 'HOMOLOGACION_APROBADA' %}
+                            <div class="p-3 rounded-3" style="background-color: #d1fae5; border: 1px solid #6ee7b7;">
+                                <h6 class="fw-bold mb-1" style="color: #065f46; font-size: 0.95rem;">
+                                    <i class="bi bi-check-circle-fill me-1"></i> ¡Homologación aprobada!
+                                </h6>
+                                <p class="mb-0" style="color: #065f46; font-size: 0.85rem;">
+                                    Tu trámite finalizó favorablemente. Las materias solicitadas ya fueron acreditadas en tu historia académica.
+                                </p>
+                            </div>
+                        {% elif solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}
+                            <div class="p-3 rounded-3" style="background-color: #fee2e2; border: 1px solid #fca5a5;">
+                                <h6 class="fw-bold mb-1" style="color: #991b1b; font-size: 0.95rem;">
+                                    <i class="bi bi-x-circle-fill me-1"></i> Homologación no aprobada
+                                </h6>
+                                <p class="mb-0" style="color: #991b1b; font-size: 0.85rem;">
+                                    El dictamen académico resultó desfavorable. Podés acercarte a Secretaría para conocer los detalles.
+                                </p>
+                            </div>
+                        {% elif solicitud.estado == 'PENDIENTE_PRESENTACION' %}
+                            <div class="p-3 rounded-3" style="background-color: #e6f4f2; border: 1px solid #bfe3de;">
+                                <h6 class="fw-bold mb-1" style="color: #107c72; font-size: 0.9rem;">
+                                    Formulario oficial de homologación
+                                </h6>
+                                <p class="text-muted mb-3" style="font-size: 0.8rem;">
+                                    Descargalo, imprimilo, firmalo y presentalo en Secretaría junto a tu analítico y programas.
+                                </p>
+                                <a href="{% url 'descargar_formulario_pdf' solicitud.id %}" target="_blank" class="btn btn-sm btn-teal w-100">
+                                    📄 Descargar Formulario Oficial (PDF)
+                                </a>
+                            </div>
+                        {% else %}
+                            <div class="p-3 rounded-3" style="background-color: #e0f2fe; border: 1px solid #bae6fd;">
+                                <h6 class="fw-bold mb-1" style="color: #0369a1; font-size: 0.9rem;">
+                                    Trámite en curso
+                                </h6>
+                                <p class="mb-0" style="color: #0369a1; font-size: 0.84rem;">
+                                    Tu documentación ya fue recibida por Secretaría. Te avisaremos por correo ante cada avance.
+                                </p>
+                            </div>
+                        {% endif %}
                     {% endif %}
 
                 </div>

@@ -1,0 +1,131 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block titulo %}HomoloTec - Resumen de Carrera{% endblock titulo %}
+
+{% block usuario_header %}
+    <div class="text-end">
+        <span class="d-block fw-bold text-white" style="font-size: 0.9rem;">Jefe de Carrera</span>
+        <a href="{% url 'cerrar_sesion' %}" class="text-white text-opacity-75 text-decoration-none" style="font-size: 0.8rem;">
+            Cerrar sesión
+        </a>
+    </div>
+{% endblock usuario_header %}
+
+{% block extra_css %}
+<style>
+    .metric-card {
+        background-color: #ffffff;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        padding: 20px 22px;
+        height: 100%;
+    }
+    .metric-number {
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+    .metric-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #64748b;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block contenido %}
+<div class="row g-4">
+
+    <!-- MENÚ LATERAL -->
+    <div class="col-12 col-lg-3">
+        {% include 'app1/_sidebar.html' with activo='inicio' %}
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="col-12 col-lg-9">
+
+        <!-- Título humano y descriptivo -->
+        <div class="mb-4 text-start">
+            <h2 class="fw-bold text-dark mb-1">Hola, {{ perfil.nombre_apellido }}</h2>
+            <p class="text-muted mb-0" style="font-size: 0.95rem;">
+                Resumen de asignaciones pendientes y dictámenes de {{ perfil.carrera.nombre|default:"tu carrera" }}.
+            </p>
+        </div>
+
+        <!-- 3 Tarjetas de Métricas -->
+        <div class="row g-3 mb-4 text-start">
+            <div class="col-12 col-sm-4">
+                <div class="metric-card shadow-sm">
+                    <div class="metric-number" style="color: #d97706;">{{ pendientes_asignar }}</div>
+                    <div class="metric-label">Por asignar profesor</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-4">
+                <div class="metric-card shadow-sm">
+                    <div class="metric-number" style="color: #0284c7;">{{ dictamenes_revisar }}</div>
+                    <div class="metric-label">Dictámenes por revisar</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-4">
+                <div class="metric-card shadow-sm">
+                    <div class="metric-number" style="color: #107c72;">{{ finalizadas }}</div>
+                    <div class="metric-label">Evaluaciones cerradas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla limpia de trámites recientes -->
+        <div class="card-homolotec shadow-sm text-start">
+            <h5 class="fw-bold text-dark mb-3">Solicitudes recientes</h5>
+
+            {% if solicitudes_recientes %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr class="text-muted" style="font-size: 0.78rem; letter-spacing: 0.5px;">
+                                <th class="border-0 pb-3">TRÁMITE</th>
+                                <th class="border-0 pb-3">ALUMNO</th>
+                                <th class="border-0 pb-3 text-center">ESTADO</th>
+                                <th class="border-0 pb-3 text-end">ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sol in solicitudes_recientes %}
+                                <tr>
+                                    <td class="fw-bold text-dark text-nowrap">#{{ sol.numero_tramite }}</td>
+                                    <td>{{ sol.alumno.nombre_apellido }}</td>
+                                    <td class="text-center">
+                                        <span class="badge-estado
+                                            {% if sol.estado == 'HOMOLOGACION_APROBADA' or sol.estado == 'DICTAMEN_APROBADO' %}badge-aprobada
+                                            {% elif sol.estado == 'HOMOLOGACION_RECHAZADA' or sol.estado == 'CORRECCION_SOLICITADA' %}badge-rechazada
+                                            {% elif sol.estado == 'EN_EVALUACION' or sol.estado == 'EVALUACION_FINALIZADA' %}badge-en-evaluacion
+                                            {% elif sol.estado == 'DOCUMENTACION_RECIBIDA' or sol.estado == 'PROFESOR_ASIGNADO' %}badge-recibida
+                                            {% else %}badge-pendiente{% endif %}">
+                                            {{ sol.get_estado_display }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        {% if sol.estado == 'DOCUMENTACION_RECIBIDA' %}
+                                            <a href="{% url 'jefe_asignar' sol.id %}" class="btn btn-sm btn-teal px-3 py-1 fw-bold" style="font-size: 0.8rem;">ASIGNAR</a>
+                                        {% elif sol.estado == 'EVALUACION_FINALIZADA' %}
+                                            <a href="{% url 'jefe_revisar_dictamen' sol.id %}" class="btn btn-sm btn-teal px-3 py-1 fw-bold" style="font-size: 0.8rem;">REVISAR</a>
+                                        {% else %}
+                                            <a href="{% url 'detalle_solicitud' sol.id %}" class="btn btn-sm btn-outline-teal px-3 py-1 fw-bold" style="font-size: 0.8rem;">VER</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted text-center py-4 mb-0">No hay solicitudes registradas en tu carrera todavía.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock contenido %}

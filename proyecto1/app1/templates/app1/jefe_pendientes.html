@@ -67,11 +67,7 @@
 
     <!-- COLUMNA IZQUIERDA: MENÚ JEFE DE CARRERA -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            <a href="{% url 'jefe_pendientes' %}" class="sidebar-link active">Pendientes</a>
-            <a href="{% url 'jefe_dictamenes' %}" class="sidebar-link">Revisar dictámenes</a>
-            <a href="{% url 'jefe_historial' %}" class="sidebar-link">Historial</a>
-        </div>
+        {% include 'app1/_sidebar.html' with activo='pendientes' %}
     </div>
 
     <!-- COLUMNA DERECHA: SOLICITUDES PENDIENTES (PANTALLA 9 A / CU004) -->
@@ -86,9 +82,9 @@
         {% endif %}
 
         <div class="text-start mb-4">
-            <h2 class="fw-bold text-dark mb-1">Solicitudes pendientes</h2>
+            <h2 class="fw-bold text-dark mb-1">Asignación de evaluadores</h2>
             <p class="text-muted mb-0" style="font-size: 0.95rem;">
-                Vista inicial: solicitudes de tu carrera con profesor o programa de estudio por asignar.
+                Solicitudes de tu carrera que requieren asignar profesor y programa.
             </p>
         </div>
 

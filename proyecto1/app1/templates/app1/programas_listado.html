@@ -69,20 +69,7 @@
 
     <!-- MENÚ LATERAL: Se adapta según sea Secretaría o Jefe de Carrera -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            {% if request.user.perfil.rol == 'SECRETARIA' %}
-                <a href="{% url 'secretaria_dashboard' %}" class="sidebar-link">Inicio</a>
-                <a href="{% url 'secretaria_recibir' %}" class="sidebar-link">Recibir solicitud</a>
-                <a href="{% url 'secretaria_resoluciones' %}" class="sidebar-link">Registrar resolución</a>
-                <a href="{% url 'secretaria_solicitudes' %}" class="sidebar-link">Solicitudes</a>
-                <a href="{% url 'programas_listado' %}" class="sidebar-link active">Programas académicos</a>
-            {% elif request.user.perfil.rol == 'JEFE_CARRERA' %}
-                <a href="{% url 'jefe_pendientes' %}" class="sidebar-link">Pendientes</a>
-                <a href="{% url 'jefe_dictamenes' %}" class="sidebar-link">Revisar dictámenes</a>
-                <a href="{% url 'jefe_historial' %}" class="sidebar-link">Historial</a>
-                <a href="{% url 'programas_listado' %}" class="sidebar-link active">Programas académicos</a>
-            {% endif %}
-        </div>
+        {% include 'app1/_sidebar.html' with activo='programas' %}
     </div>
 
     <!-- CONTENIDO PRINCIPAL -->

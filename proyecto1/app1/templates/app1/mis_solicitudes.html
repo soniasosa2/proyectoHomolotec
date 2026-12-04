@@ -73,11 +73,7 @@
 
     <!-- COLUMNA IZQUIERDA: MENÚ LATERAL (Se adapta si achicás la pantalla) -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            <a href="{% url 'panel_alumno' %}" class="sidebar-link">Inicio</a>
-            <a href="{% url 'nueva_solicitud' %}" class="sidebar-link">Nueva solicitud</a>
-            <a href="{% url 'mis_solicitudes' %}" class="sidebar-link active">Mis solicitudes</a>
-        </div>
+        {% include 'app1/_sidebar.html' with activo='solicitudes' %}
     </div>
 
     <!-- COLUMNA DERECHA: LISTADO Y FILTROS -->
@@ -89,9 +85,9 @@
                 <h2 class="fw-bold text-dark mb-1">Mis solicitudes</h2>
                 <p class="text-muted mb-0" style="font-size: 0.95rem;">Consultá todas tus solicitudes y el estado de cada trámite.</p>
             </div>
-            <a href="{% url 'nueva_solicitud' %}" class="btn btn-teal px-3 py-2 fw-bold text-uppercase text-nowrap" style="font-size: 0.85rem;">
+            <!--<a href="{% url 'nueva_solicitud' %}" class="btn btn-teal px-3 py-2 fw-bold text-uppercase text-nowrap" style="font-size: 0.85rem;">
                 NUEVA SOLICITUD
-            </a>
+            </a>-->
         </div>
 
         <!-- Barra de Búsqueda y Filtros con buen espaciado -->

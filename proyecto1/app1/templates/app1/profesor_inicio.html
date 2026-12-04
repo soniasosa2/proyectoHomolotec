@@ -85,14 +85,9 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- MENÚ LATERAL DEL PROFESOR -->
+        <!-- MENÚ LATERAL -->
     <div class="col-12 col-lg-3">
-        <div class="sidebar-nav shadow-sm d-flex flex-row flex-lg-column gap-2 overflow-auto">
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link active">Inicio</a>
-            <a href="{% url 'profesor_inicio' %}" class="sidebar-link">Solicitudes asignadas</a>
-            <a href="{% url 'profesor_correcciones' %}" class="sidebar-link">Correcciones</a>
-            <a href="{% url 'profesor_historial' %}" class="sidebar-link">Historial</a>
-        </div>
+        {% include 'app1/_sidebar.html' with activo='inicio' %}
     </div>
 
     <!-- CONTENIDO PRINCIPAL -->
@@ -107,9 +102,9 @@
         {% endif %}
 
         <div class="text-start mb-4">
-            <h2 class="fw-bold text-dark mb-1">Inicio del profesor</h2>
+            <h2 class="fw-bold text-dark mb-1">Hola, {{ request.user.perfil.nombre_apellido }}</h2>
             <p class="text-muted mb-0" style="font-size: 0.95rem;">
-                Consultá tus solicitudes asignadas, correcciones pendientes y evaluaciones realizadas.
+                Consultá las materias asignadas para evaluar y el estado de tus dictámenes.
             </p>
         </div>
 
