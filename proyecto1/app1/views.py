@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db.models import Q
 from .models import PerfilUsuario, SolicitudHomologacion, Materia, MateriaSolicitada, Carrera, ProgramaAcademico
+from .forms import ProgramaAcademicoForm, SolicitudHomologacionForm, EvaluacionDictamenForm
 
 # ========================================================
 # PÁGINA PÚBLICA DE PRESENTACIÓN / LANDING PAGE
@@ -947,10 +948,10 @@ def programas_listado(request):
     return render(request, 'app1/programas_listado.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def programa_cargar(request):
     if request.user.perfil.rol not in ['SECRETARIA', 'JEFE_CARRERA']:
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     materias = Materia.objects.select_related('carrera').order_by('nombre')
@@ -960,23 +961,18 @@ def programa_cargar(request):
     año_actual = datetime.datetime.now().year
 
     if request.method == 'POST':
-        materia_id = request.POST.get('materia_id')
-        año_vigencia = request.POST.get('año_vigencia')
-        archivo_pdf = request.FILES.get('archivo_pdf')
-
-        if not materia_id or not año_vigencia or not archivo_pdf:
-            messages.error(request, 'Por favor completá todos los campos obligatorios.')
-        elif not archivo_pdf.name.lower().endswith('.pdf'):
-            messages.error(request, 'El archivo adjunto debe ser en formato PDF.')
-        else:
-            materia = get_object_or_404(Materia, id=materia_id)
-            programa = ProgramaAcademico.objects.create(
-                materia=materia,
-                año_vigencia=int(año_vigencia),
-                archivo_pdf=archivo_pdf
-            )
-            messages.success(request, f'¡Programa de "{materia.nombre}" (Vigencia {año_vigencia}) guardado con éxito!')
+        datos = {
+            'materia': request.POST.get('materia_id'),
+            'año_vigencia': request.POST.get('año_vigencia'),
+        }
+        form = ProgramaAcademicoForm(datos, request.FILES)
+        if form.is_valid():
+            programa = form.save()
+            messages.success(request, f'¡Programa de "{programa.materia.nombre}" (Vigencia {programa.año_vigencia}) guardado con éxito!')
             return redirect('programas_listado')
+        else:
+            for error in form.errors.values():
+                messages.error(request, error[0])
 
     contexto = {
         'materias': materias,
