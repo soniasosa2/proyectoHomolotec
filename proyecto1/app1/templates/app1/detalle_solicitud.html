@@ -137,14 +137,14 @@
                             </small>
                         </div>
 
-                        <!-- Paso 3: Profesor asignado -->
+                         <!-- Paso 3: Profesor asignado -->
                         <div class="timeline-item">
-                            <div class="timeline-dot {% if solicitud.estado == 'PROFESOR_ASIGNADO' or solicitud.estado == 'EN_EVALUACION' or solicitud.estado == 'DICTAMEN_APROBADO' or solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}active{% endif %}"></div>
+                            <div class="timeline-dot {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' %}active{% endif %}"></div>
                             <h6 class="fw-bold mb-0 {% if solicitud.estado == 'PENDIENTE_PRESENTACION' or solicitud.estado == 'DOCUMENTACION_RECIBIDA' %}text-muted{% else %}text-dark{% endif %}" style="font-size: 0.92rem;">
                                 Profesor asignado
                             </h6>
                             <small class="text-muted">
-                                {% if solicitud.estado == 'PROFESOR_ASIGNADO' or solicitud.estado == 'EN_EVALUACION' or solicitud.estado == 'DICTAMEN_APROBADO' or solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}
+                                {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' %}
                                     {{ solicitud.fecha_actualizacion|date:"d/m/Y" }}
                                 {% else %}Pendiente{% endif %}
                             </small>
@@ -152,12 +152,12 @@
 
                         <!-- Paso 4: En evaluación -->
                         <div class="timeline-item">
-                            <div class="timeline-dot {% if solicitud.estado == 'EN_EVALUACION' or solicitud.estado == 'DICTAMEN_APROBADO' or solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}active{% endif %}"></div>
-                            <h6 class="fw-bold mb-0 {% if solicitud.estado == 'EN_EVALUACION' or solicitud.estado == 'DICTAMEN_APROBADO' or solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}text-dark{% else %}text-muted{% endif %}" style="font-size: 0.92rem;">
+                            <div class="timeline-dot {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' and solicitud.estado != 'PROFESOR_ASIGNADO' %}active{% endif %}"></div>
+                            <h6 class="fw-bold mb-0 {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' and solicitud.estado != 'PROFESOR_ASIGNADO' %}text-dark{% else %}text-muted{% endif %}" style="font-size: 0.92rem;">
                                 En evaluación
                             </h6>
                             <small class="text-muted">
-                                {% if solicitud.estado == 'EN_EVALUACION' or solicitud.estado == 'DICTAMEN_APROBADO' or solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}
+                                {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' and solicitud.estado != 'PROFESOR_ASIGNADO' %}
                                     {{ solicitud.fecha_actualizacion|date:"d/m/Y" }}
                                 {% else %}Pendiente{% endif %}
                             </small>

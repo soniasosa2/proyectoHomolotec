@@ -327,7 +327,16 @@ def secretaria_dashboard(request):
 
     total = SolicitudHomologacion.objects.count()
     pendientes = SolicitudHomologacion.objects.filter(estado='PENDIENTE_PRESENTACION').count()
-    en_evaluacion = SolicitudHomologacion.objects.filter(estado='EN_EVALUACION').count()
+    en_evaluacion = SolicitudHomologacion.objects.filter(
+        estado__in=[
+            'DOCUMENTACION_RECIBIDA',
+            'PROFESOR_ASIGNADO',
+            'EN_EVALUACION',
+            'EVALUACION_FINALIZADA',
+            'CORRECCION_SOLICITADA',
+            'DICTAMEN_APROBADO',
+        ]
+    ).count()
     finalizadas = SolicitudHomologacion.objects.filter(
         estado__in=['HOMOLOGACION_APROBADA', 'HOMOLOGACION_RECHAZADA']
     ).count()
