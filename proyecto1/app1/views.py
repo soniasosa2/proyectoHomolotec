@@ -63,7 +63,7 @@ def index(request):
                     return redirect('jefe_inicio')
                 elif user.perfil.rol == 'PROFESOR':
                     return redirect('profesor_inicio')
-            return redirect('index')
+            return redirect('login')
         else:
             messages.error(request, 'Correo electrónico o contraseña incorrectos.')
 
@@ -75,13 +75,13 @@ def cerrar_sesion(request):
         logout(request)
         return redirect('landing')
     except:  
-        return redirect('index')
+        return redirect('login')
 
 
 # ========================================================
 # MÓDULO ALUMNO (CU001, CU002, CU008)
 # ========================================================
-@login_required(login_url='index')
+@login_required(login_url='login')
 def panel_alumno(request):
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.filter(alumno=perfil).order_by('-fecha_creacion')
@@ -100,7 +100,7 @@ def panel_alumno(request):
     return render(request, 'app1/panel_alumno.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def mis_solicitudes(request):
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.filter(alumno=perfil).order_by('-fecha_actualizacion')
@@ -125,7 +125,7 @@ def mis_solicitudes(request):
     return render(request, 'app1/mis_solicitudes.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def nueva_solicitud(request):
     perfil = request.user.perfil
 
@@ -186,13 +186,13 @@ def nueva_solicitud(request):
     return render(request, 'app1/nueva_solicitud.html', {'materias_disponibles': materias_disponibles})
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def solicitud_confirmacion(request, solicitud_id):
     solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id, alumno=request.user.perfil)
     return render(request, 'app1/solicitud_confirmacion.html', {'solicitud': solicitud})
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def detalle_solicitud(request, solicitud_id):
     # Si es alumno solo ve la suya, si es secretaría puede ver cualquiera
     if request.user.perfil.rol == 'ALUMNO':
@@ -201,7 +201,7 @@ def detalle_solicitud(request, solicitud_id):
         solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
     return render(request, 'app1/detalle_solicitud.html', {'solicitud': solicitud})
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def descargar_formulario_pdf(request, solicitud_id):
     if request.user.perfil.rol == 'ALUMNO':
         solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id, alumno=request.user.perfil)
@@ -320,10 +320,10 @@ def registro_exitoso(request):
 # MÓDULO SECRETARÍA (CU003 y Pantalla 13 del PDF)
 # ========================================================
 # Dashboard principal de Secretaría
-@login_required(login_url='index')
+@login_required(login_url='login')
 def secretaria_dashboard(request):
     if request.user.perfil.rol != 'SECRETARIA':
-        return redirect('index')
+        return redirect('login')
 
     total = SolicitudHomologacion.objects.count()
     pendientes = SolicitudHomologacion.objects.filter(estado='PENDIENTE_PRESENTACION').count()
@@ -350,11 +350,11 @@ def secretaria_dashboard(request):
         'solicitudes_recientes': solicitudes_recientes,
     }
     return render(request, 'app1/secretaria_dashboard.html', contexto)
-@login_required(login_url='index')
+@login_required(login_url='login')
 def secretaria_solicitudes(request):
     # Verificamos que sea Secretaría
     if request.user.perfil.rol != 'SECRETARIA':
-        return redirect('index')
+        return redirect('login')
 
     solicitudes = SolicitudHomologacion.objects.all().order_by('-fecha_actualizacion')
 
@@ -382,10 +382,10 @@ def secretaria_solicitudes(request):
 
 
 # CU003: Registrar Recepción y Verificación de Documentos
-@login_required(login_url='index')
+@login_required(login_url='login')
 def secretaria_recibir(request, solicitud_id=None):
     if request.user.perfil.rol != 'SECRETARIA':
-        return redirect('index')
+        return redirect('login')
 
     solicitud = None
     numero_tramite = request.GET.get('numero_tramite', '').strip()
@@ -420,10 +420,10 @@ def secretaria_recibir(request, solicitud_id=None):
 # ========================================================
 # MÓDULO JEFE DE CARRERA (CU004, CU006, CU008)
 # ========================================================
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_inicio(request):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.all().order_by('-fecha_actualizacion')
@@ -446,10 +446,10 @@ def jefe_inicio(request):
     }
     return render(request, 'app1/jefe_inicio.html', contexto)
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_pendientes(request):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     
@@ -508,10 +508,10 @@ def jefe_pendientes(request):
     return render(request, 'app1/jefe_pendientes.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_asignar(request, solicitud_id):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
     materias_solicitadas = solicitud.materias_solicitadas.all()
@@ -580,10 +580,10 @@ def jefe_asignar(request, solicitud_id):
     return render(request, 'app1/jefe_asignar.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_dictamenes(request):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.filter(
@@ -610,10 +610,10 @@ def jefe_dictamenes(request):
     return render(request, 'app1/jefe_dictamenes.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_revisar_dictamen(request, solicitud_id):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
     materia_solicitada = solicitud.materias_solicitadas.first()
@@ -647,10 +647,10 @@ def jefe_revisar_dictamen(request, solicitud_id):
     return render(request, 'app1/jefe_revisar_dictamen.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def jefe_historial(request):
     if request.user.perfil.rol != 'JEFE_CARRERA':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.exclude(
@@ -685,10 +685,10 @@ def jefe_historial(request):
 # MÓDULO PROFESOR EVALUADOR (CU005, CU008)
 # ========================================================
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def profesor_inicio(request):
     if request.user.perfil.rol != 'PROFESOR':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     mis_evaluaciones = MateriaSolicitada.objects.filter(profesor_evaluador=perfil)
@@ -714,10 +714,10 @@ def profesor_inicio(request):
     return render(request, 'app1/profesor_inicio.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def profesor_evaluar(request, materia_solicitada_id):
     if request.user.perfil.rol != 'PROFESOR':
-        return redirect('index')
+        return redirect('login')
 
     materia_solicitada = get_object_or_404(
         MateriaSolicitada, 
@@ -770,10 +770,10 @@ def profesor_evaluar(request, materia_solicitada_id):
     return render(request, 'app1/profesor_evaluar.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def profesor_correcciones(request):
     if request.user.perfil.rol != 'PROFESOR':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     correcciones = MateriaSolicitada.objects.filter(
@@ -796,10 +796,10 @@ def profesor_correcciones(request):
     return render(request, 'app1/profesor_correcciones.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def profesor_corregir(request, materia_solicitada_id):
     if request.user.perfil.rol != 'PROFESOR':
-        return redirect('index')
+        return redirect('login')
 
     materia_solicitada = get_object_or_404(
         MateriaSolicitada, 
@@ -838,10 +838,10 @@ def profesor_corregir(request, materia_solicitada_id):
     return render(request, 'app1/profesor_evaluar.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def profesor_historial(request):
     if request.user.perfil.rol != 'PROFESOR':
-        return redirect('index')
+        return redirect('login')
 
     perfil = request.user.perfil
     evaluaciones = MateriaSolicitada.objects.filter(
@@ -865,10 +865,10 @@ def profesor_historial(request):
 # CU007: REGISTRAR RESOLUCIÓN DE HOMOLOGACIÓN (SECRETARÍA)
 # ========================================================
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def secretaria_resoluciones(request):
     if request.user.perfil.rol != 'SECRETARIA':
-        return redirect('index')
+        return redirect('login')
 
     # Trámites con dictamen aprobado por el Jefe de Carrera listos para finalizar
     solicitudes = SolicitudHomologacion.objects.filter(
@@ -890,10 +890,10 @@ def secretaria_resoluciones(request):
     return render(request, 'app1/secretaria_resoluciones.html', contexto)
 
 
-@login_required(login_url='index')
+@login_required(login_url='login')
 def secretaria_registrar_resolucion(request, solicitud_id):
     if request.user.perfil.rol != 'SECRETARIA':
-        return redirect('index')
+        return redirect('login')
 
     solicitud = get_object_or_404(SolicitudHomologacion, id=solicitud_id)
     materia_solicitada = solicitud.materias_solicitadas.first()
@@ -938,11 +938,11 @@ def secretaria_registrar_resolucion(request, solicitud_id):
 # ========================================================
 # CU009: GESTIÓN DE PROGRAMAS ACADÉMICOS INSTITUCIONALES
 # ========================================================
-@login_required(login_url='index')
+@login_required(login_url='login')
 def programas_listado(request):
     # Solo permitido para Secretaría y Jefe de Carrera (según actores de CU009)
     if request.user.perfil.rol not in ['SECRETARIA', 'JEFE_CARRERA']:
-        return redirect('index')
+        return redirect('login')
 
     programas = ProgramaAcademico.objects.select_related('materia', 'materia__carrera').order_by('materia__nombre', '-año_vigencia')
 
