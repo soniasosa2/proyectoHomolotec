@@ -51,7 +51,7 @@ def index(request):
                     return redirect('jefe_inicio')
                 elif user.perfil.rol == 'PROFESOR':
                     return redirect('profesor_inicio')
-            return redirect('index')
+            return redirect('login')
         else:
             messages.error(request, 'Correo electrónico o contraseña incorrectos.')
 
