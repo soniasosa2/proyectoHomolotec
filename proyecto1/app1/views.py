@@ -75,15 +75,7 @@ def cerrar_sesion(request):
         return redirect('login')
 
 
-<<<<<<< HEAD
-
-@login_required(login_url='index')
-=======
-# ========================================================
-# MÓDULO ALUMNO (CU001, CU002, CU008)
-# ========================================================
 @login_required(login_url='login')
->>>>>>> 939e041b5806d53328a6f4a5d977de949f0e6988
 def panel_alumno(request):
     perfil = request.user.perfil
     solicitudes = SolicitudHomologacion.objects.filter(alumno=perfil).order_by('-fecha_creacion')
@@ -316,16 +308,11 @@ def registro_exitoso(request):
     return render(request, 'app1/registro_exitoso.html')
 
 
-<<<<<<< HEAD
 
-@login_required(login_url='index')
-=======
-# ========================================================
-# MÓDULO SECRETARÍA (CU003 y Pantalla 13 del PDF)
-# ========================================================
-# Dashboard principal de Secretaría
+
+
 @login_required(login_url='login')
->>>>>>> 939e041b5806d53328a6f4a5d977de949f0e6988
+
 def secretaria_dashboard(request):
     if request.user.perfil.rol != 'SECRETARIA':
         return redirect('login')
@@ -386,13 +373,11 @@ def secretaria_solicitudes(request):
     return render(request, 'app1/secretaria_solicitudes.html', contexto)
 
 
-<<<<<<< HEAD
 
-@login_required(login_url='index')
-=======
-# CU003: Registrar Recepción y Verificación de Documentos
+
+
 @login_required(login_url='login')
->>>>>>> 939e041b5806d53328a6f4a5d977de949f0e6988
+
 def secretaria_recibir(request, solicitud_id=None):
     if request.user.perfil.rol != 'SECRETARIA':
         return redirect('login')
@@ -427,15 +412,8 @@ def secretaria_recibir(request, solicitud_id=None):
 
     return render(request, 'app1/secretaria_recibir.html', {'solicitud': solicitud, 'numero_tramite': numero_tramite})
 
-<<<<<<< HEAD
 
-@login_required(login_url='index')
-=======
-# ========================================================
-# MÓDULO JEFE DE CARRERA (CU004, CU006, CU008)
-# ========================================================
 @login_required(login_url='login')
->>>>>>> 939e041b5806d53328a6f4a5d977de949f0e6988
 def jefe_inicio(request):
     if request.user.perfil.rol != 'JEFE_CARRERA':
         return redirect('login')
