@@ -1,26 +1,22 @@
-/* ========================================================
-   VARIABLES DE COLOR Y DISEÑO - HOMOLOTEC
-   ======================================================== */
+
 :root {
-    --color-primario: #107c72;         /* Verde azulado institucional */
-    --color-primario-hover: #0c5e56;   /* Verde azulado oscuro */
-    --color-azul-header: #1b263b;      /* Azul noche del header */
-    --color-fondo: #f4f6f8;            /* Gris claro de fondo */
-    --color-tarjeta: #ffffff;          /* Blanco puro */
-    --color-texto: #334155;            /* Texto gris oscuro */
-    --color-borde: #e2e8f0;            /* Bordes suaves */
+    --color-primario: #107c72;         
+    --color-primario-hover: #0c5e56;   
+    --color-azul-header: #1b263b;      
+    --color-fondo: #f4f6f8;            
+    --color-tarjeta: #ffffff;          
+    --color-texto: #334155;            
+    --color-borde: #e2e8f0;          
 }
 
-/* Tipografía y fondo general */
+
 body {
     background-color: var(--color-fondo) !important;
     color: var(--color-texto);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-/* ========================================================
-   TARJETAS Y CONTENEDORES (Estilo del PDF)
-   ======================================================== */
+
 .card-homolotec {
     background-color: var(--color-tarjeta);
     border-radius: 14px;
@@ -29,9 +25,7 @@ body {
     padding: 28px;
 }
 
-/* ========================================================
-   BOTONES
-   ======================================================== */
+
 .btn-teal {
     background-color: var(--color-primario) !important;
     border-color: var(--color-primario) !important;
@@ -62,9 +56,7 @@ body {
     color: var(--color-primario-hover) !important;
 }
 
-/* ========================================================
-   INPUTS Y FORMULARIOS
-   ======================================================== */
+
 .form-label {
     font-size: 13px;
     font-weight: 600;
@@ -84,9 +76,7 @@ body {
     box-shadow: 0 0 0 3px rgba(16, 124, 114, 0.15);
 }
 
-/* ========================================================
-   BADGES / ETIQUETAS DE ESTADO (Colores del PDF)
-   ======================================================== */
+
 .badge-estado {
     padding: 6px 12px;
     border-radius: 20px;
@@ -120,9 +110,7 @@ body {
     color: #a16207;
 }
 
-/* ========================================================
-   PANTALLA DE LOGIN (Pantalla 1 del PDF)
-   ======================================================== */
+
 .login-wrapper {
     display: flex;
     flex-direction: column;
@@ -211,9 +199,7 @@ body {
 .divider::after { right: 0; }
 
 
-/* ========================================================
-   MENÚ LATERAL UNIFICADO Y RESPONSIVO (SIDEBAR)
-   ======================================================== */
+
 .sidebar-nav {
     background-color: #ffffff;
     border-radius: 12px;

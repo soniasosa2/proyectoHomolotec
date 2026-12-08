@@ -4,7 +4,7 @@
 {% block titulo %}HomoloTec - Panel del Alumno{% endblock titulo %}
 
 {% block usuario_header %}
-    <!-- Header derecho: Rol del usuario y Cerrar sesión -->
+    
     <div class="text-end">
         <span class="d-block fw-bold text-white" style="font-size: 0.9rem;">Alumno</span>
         <a href="{% url 'cerrar_sesion' %}" class="text-white text-opacity-75 text-decoration-none" style="font-size: 0.8rem;">
@@ -15,7 +15,7 @@
 
 {% block extra_css %}
 <style>
-    /* Menú lateral (Sidebar) */
+    
     .sidebar-nav {
         background-color: #ffffff;
         border-radius: 12px;
@@ -43,7 +43,7 @@
         font-weight: 700;
     }
 
-    /* Tarjetas de resumen métricas */
+    
     .metric-card {
         background-color: #ffffff;
         border-radius: 12px;
@@ -71,21 +71,21 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- COLUMNA IZQUIERDA: MENÚ LATERAL (SIDEBAR) -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='inicio' %}
     </div>
 
-    <!-- COLUMNA DERECHA: CONTENIDO PRINCIPAL -->
+    
     <div class="col-12 col-lg-9">
 
-        <!-- Saludo de bienvenida -->
+        
         <div class="mb-4 text-start">
             <h2 class="fw-bold text-dark mb-1">Hola, {{ perfil.nombre_apellido }}</h2>
             <p class="text-muted" style="font-size: 0.95rem;">Este es el resumen de tus trámites de homologación.</p>
         </div>
 
-        <!-- 3 Tarjetas de Resumen (Métricas) -->
+        
         <div class="row g-3 mb-4">
             <div class="col-12 col-sm-4">
                 <div class="metric-card shadow-sm">
@@ -107,7 +107,7 @@
             </div>
         </div>
 
-        <!-- Tarjeta blanca con la Tabla de Solicitudes Recientes -->
+        
         <div class="card-homolotec shadow-sm">
             <h5 class="fw-bold text-dark mb-3 text-start">Solicitudes recientes</h5>
 
@@ -155,10 +155,7 @@
                 </div>
             {% endif %}
 
-            <!-- Botón de Nueva Solicitud (Abajo a la derecha)
-            <div class="d-flex justify-content-end mt-4">
-                <a href="{% url 'nueva_solicitud' %}" class="btn btn-teal px-4 py-2 text-uppercase">NUEVA SOLICITUD</a>
-            </div>-->
+            
         </div>
 
     </div>

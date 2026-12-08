@@ -42,7 +42,7 @@
         font-weight: 700;
     }
 
-    /* Botones de selección de resultado */
+    
     .btn-resultado {
         padding: 12px 20px;
         border-radius: 8px;
@@ -81,12 +81,12 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- MENÚ LATERAL DEL PROFESOR -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='inicio' %}
     </div>
 
-    <!-- CONTENIDO: EVALUAR SOLICITUD (PANTALLA 10 DEL PDF) -->
+    
     <div class="col-12 col-lg-9">
 
         {% if messages %}
@@ -121,7 +121,7 @@
             <div class="card-homolotec shadow-sm p-4 text-start mb-4">
                 <div class="row g-4">
 
-                    <!-- COLUMNA IZQUIERDA: DOCUMENTACIÓN DEL ALUMNO -->
+                    
                     <div class="col-12 col-lg-6 border-end-lg pe-lg-4">
                         <h5 class="fw-bold text-dark mb-3">Documentación del alumno</h5>
 
@@ -178,11 +178,11 @@
                         </div>
                     </div>
 
-                    <!-- COLUMNA DERECHA: RESULTADO Y OBSERVACIONES -->
+                    
                     <div class="col-12 col-lg-6 ps-lg-4">
                         <h5 class="fw-bold text-dark mb-3">Resultado</h5>
 
-                                                <!-- Selector APROBADA / RECHAZADA -->
+                                                
                         <div class="d-flex gap-2 mb-4">
                             <div class="flex-fill">
                                 <input type="radio" class="btn-check" name="resultado" id="resAprobada" value="APROBADA" {% if materia_solicitada.resultado_dictamen != 'RECHAZADA' %}checked{% endif %}>
@@ -198,13 +198,13 @@
                             </div>
                         </div>
 
-                        <!-- Observaciones obligatorias -->
+                        
                         <div class="mb-4">
                             <label class="form-label">Observaciones obligatorias</label>
                             <textarea name="observaciones" rows="5" class="form-control" placeholder="Los contenidos y la carga horaria son equivalentes." required>{{ materia_solicitada.fundamentacion_profesor|default:'' }}</textarea>
                         </div>
 
-                        <!-- Botones de acción -->
+                        
                         <div class="d-flex justify-content-end gap-2 pt-3 border-top">
                             <a href="{% url 'profesor_inicio' %}" class="btn btn-outline-secondary px-4">
                                 CANCELAR
@@ -227,7 +227,7 @@
 
 </div>
 
-<!-- MODAL: DATOS DE LA SOLICITUD -->
+
 <div class="modal fade" id="modalDatosSolicitud" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

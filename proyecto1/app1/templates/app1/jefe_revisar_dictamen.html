@@ -47,7 +47,7 @@
         border-radius: 10px;
         padding: 24px;
     }
-    /* Estilos cuando se selecciona cada botón de acción */
+    
     .btn-check:checked + .btn-accion-aprobar {
         background-color: #e6f4f2 !important;
         border-color: #107c72 !important;
@@ -79,12 +79,12 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- COLUMNA IZQUIERDA: MENÚ JEFE DE CARRERA -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='dictamenes' %}
     </div>
 
-    <!-- COLUMNA DERECHA: REVISIÓN DE DICTAMEN (PANTALLA 11 / CU006) -->
+    
     <div class="col-12 col-lg-9">
 
         {% if messages %}
@@ -102,7 +102,7 @@
             </p>
         </div>
 
-                <!-- DATOS DE LA SOLICITUD Y DOCUMENTACIÓN ASOCIADA -->
+                
         <div class="card-homolotec shadow-sm p-4 mb-4 text-start">
             <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">Información y documentación</h5>
             
@@ -160,7 +160,7 @@
 
             <div class="card-homolotec shadow-sm p-4 text-start mb-4">
 
-                <!-- TARJETA: DICTAMEN DEL PROFESOR -->
+                
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0">Dictamen del profesor</h5>
                     {% if materia_solicitada.resultado_dictamen == 'APROBADA' %}
@@ -189,7 +189,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN: ACCIÓN DEL JEFE DE CARRERA -->
+                
                 <h5 class="fw-bold text-dark mb-3">Revisión del dictamen</h5>
 
                 <div class="row g-3 mb-4">
@@ -207,7 +207,7 @@
                     </div>
                 </div>
 
-                <!-- OBSERVACIONES OBLIGATORIAS SI SOLICITA CORRECCIÓN -->
+                
                 <div class="mb-4">
                     <label class="form-label">
                         Observaciones (obligatorias si solicita corrección)
@@ -215,7 +215,7 @@
                     <textarea name="observaciones" id="observaciones" rows="4" class="form-control" placeholder="Escriba aquí las indicaciones para el profesor">{{ materia_solicitada.observaciones_jefe_carrera|default:'' }}</textarea>
                 </div>
 
-                <!-- BOTONES DE ACCIÓN -->
+                
                 <div class="d-flex justify-content-end gap-3 pt-3 border-top">
                     <a href="{% url 'jefe_dictamenes' %}" class="btn btn-outline-secondary px-4">
                         CANCELAR

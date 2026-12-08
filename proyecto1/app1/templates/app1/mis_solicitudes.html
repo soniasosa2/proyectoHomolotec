@@ -14,7 +14,7 @@
 
 {% block extra_css %}
 <style>
-    /* Menú lateral responsivo: vertical en PC, pestañas horizontales en móvil */
+    
     .sidebar-nav {
         background-color: #ffffff;
         border-radius: 12px;
@@ -43,7 +43,7 @@
         font-weight: 700;
     }
 
-    /* Estilos de tabla amplia y espaciosa */
+    
     .table-homolotec {
         margin-bottom: 0;
     }
@@ -71,37 +71,35 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- COLUMNA IZQUIERDA: MENÚ LATERAL (Se adapta si achicás la pantalla) -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='solicitudes' %}
     </div>
 
-    <!-- COLUMNA DERECHA: LISTADO Y FILTROS -->
+    
     <div class="col-12 col-lg-9">
 
-        <!-- Encabezado con título y botón de Nueva Solicitud -->
+        
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
             <div class="text-start">
                 <h2 class="fw-bold text-dark mb-1">Mis solicitudes</h2>
                 <p class="text-muted mb-0" style="font-size: 0.95rem;">Consultá todas tus solicitudes y el estado de cada trámite.</p>
             </div>
-            <!--<a href="{% url 'nueva_solicitud' %}" class="btn btn-teal px-3 py-2 fw-bold text-uppercase text-nowrap" style="font-size: 0.85rem;">
-                NUEVA SOLICITUD
-            </a>-->
+            
         </div>
 
-        <!-- Barra de Búsqueda y Filtros con buen espaciado -->
+        
         <div class="card-homolotec shadow-sm p-4 mb-4 text-start">
             <form method="GET" action="{% url 'mis_solicitudes' %}">
                 <div class="row g-3 align-items-end">
                     
-                    <!-- Campo de búsqueda -->
+                    
                     <div class="col-12 col-md-5">
                         <label class="form-label">Buscar por número de trámite o materia</label>
                         <input type="text" name="q" value="{{ busqueda }}" class="form-control" placeholder="Ej.: HOM-2026-0001 o Programación I">
                     </div>
 
-                    <!-- Filtro desplegable por estado -->
+                    
                     <div class="col-12 col-md-4">
                         <label class="form-label">Estado</label>
                         <select name="estado" class="form-select">
@@ -114,7 +112,7 @@
                         </select>
                     </div>
 
-                    <!-- Botón Buscar -->
+                    
                     <div class="col-12 col-md-3">
                         <button type="submit" class="btn btn-teal w-100 py-2">
                             BUSCAR
@@ -125,7 +123,7 @@
             </form>
         </div>
 
-        <!-- Tabla con Todas mis solicitudes -->
+        
         <div class="card-homolotec shadow-sm p-4 text-start">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold text-dark mb-0">Todas mis solicitudes</h5>
@@ -183,7 +181,7 @@
             {% endif %}
         </div>
 
-        <!-- Mensaje al pie -->
+        
         <div class="text-start mt-3 ps-2">
             <small class="text-muted" style="font-size: 0.85rem;">
                 Recibirás un email por cada cambio de estado de tus solicitudes.

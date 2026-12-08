@@ -44,7 +44,7 @@
         font-weight: 700;
     }
 
-    /* Línea de tiempo vertical */
+    
     .timeline {
         position: relative;
         padding-left: 28px;
@@ -77,16 +77,16 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- MENÚ LATERAL: Cambia según el rol -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' %}
     </div>
 
-    <!-- FICHA DEL TRÁMITE -->
+    
     <div class="col-12 col-lg-9">
         <div class="card-homolotec shadow-sm text-start">
 
-            <!-- Encabezado del trámite -->
+            
             <div class="border-bottom pb-3 mb-4">
                 <span class="text-muted fw-bold" style="font-size: 0.85rem;">Trámite #{{ solicitud.numero_tramite }}</span>
                 <div class="d-flex justify-content-between align-items-center mt-1">
@@ -111,22 +111,22 @@
                 </div>
             </div>
 
-            <!-- Cuerpo: Timeline + Panel derecho -->
+            
             <div class="row g-4 mb-4">
 
-                <!-- Línea de tiempo -->
+                
                 <div class="col-md-6">
                     <h6 class="fw-bold text-dark mb-4">Progreso del trámite</h6>
                     <div class="timeline">
 
-                        <!-- Paso 1: Solicitud generada (siempre activo) -->
+                        
                         <div class="timeline-item">
                             <div class="timeline-dot active"></div>
                             <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.92rem;">Solicitud generada</h6>
                             <small class="text-muted">{{ solicitud.fecha_creacion|date:"d/m/Y" }}</small>
                         </div>
 
-                        <!-- Paso 2: Documentación recibida -->
+                        
                         <div class="timeline-item">
                             <div class="timeline-dot {% if solicitud.estado != 'PENDIENTE_PRESENTACION' %}active{% endif %}"></div>
                             <h6 class="fw-bold mb-0 {% if solicitud.estado == 'PENDIENTE_PRESENTACION' %}text-muted{% else %}text-dark{% endif %}" style="font-size: 0.92rem;">
@@ -137,7 +137,7 @@
                             </small>
                         </div>
 
-                         <!-- Paso 3: Profesor asignado -->
+                         
                         <div class="timeline-item">
                             <div class="timeline-dot {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' %}active{% endif %}"></div>
                             <h6 class="fw-bold mb-0 {% if solicitud.estado == 'PENDIENTE_PRESENTACION' or solicitud.estado == 'DOCUMENTACION_RECIBIDA' %}text-muted{% else %}text-dark{% endif %}" style="font-size: 0.92rem;">
@@ -150,7 +150,7 @@
                             </small>
                         </div>
 
-                        <!-- Paso 4: En evaluación -->
+                        
                         <div class="timeline-item">
                             <div class="timeline-dot {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' and solicitud.estado != 'PROFESOR_ASIGNADO' %}active{% endif %}"></div>
                             <h6 class="fw-bold mb-0 {% if solicitud.estado != 'PENDIENTE_PRESENTACION' and solicitud.estado != 'DOCUMENTACION_RECIBIDA' and solicitud.estado != 'PROFESOR_ASIGNADO' %}text-dark{% else %}text-muted{% endif %}" style="font-size: 0.92rem;">
@@ -163,7 +163,7 @@
                             </small>
                         </div>
 
-                        <!-- Paso 5: Resolución final -->
+                        
                         <div class="timeline-item">
                             <div class="timeline-dot {% if solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}active{% endif %}"></div>
                             <h6 class="fw-bold mb-0 {% if solicitud.estado == 'HOMOLOGACION_APROBADA' or solicitud.estado == 'HOMOLOGACION_RECHAZADA' %}text-dark{% else %}text-muted{% endif %}" style="font-size: 0.92rem;">
@@ -179,7 +179,7 @@
                     </div>
                 </div>
 
-                <!-- Panel derecho: Observaciones y (solo para Alumno) Formulario -->
+                
                 <div class="col-md-6">
 
                     <div class="p-3 mb-3 rounded-3" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
@@ -193,7 +193,7 @@
                         </p>
                     </div>
 
-                    <!-- El formulario descargable solo lo ve el Alumno -->
+                    
                     {% if request.user.perfil.rol == 'ALUMNO' %}
                         {% if solicitud.estado == 'HOMOLOGACION_APROBADA' %}
                             <div class="p-3 rounded-3" style="background-color: #d1fae5; border: 1px solid #6ee7b7;">
@@ -241,7 +241,7 @@
 
             </div>
 
-            <!-- Botón VOLVER: Va al panel correcto según el rol -->
+            
             <div class="d-flex justify-content-end pt-3 border-top">
                 {% if request.user.perfil.rol == 'ALUMNO' %}
                     <a href="{% url 'panel_alumno' %}" class="btn btn-teal px-4">VOLVER</a>

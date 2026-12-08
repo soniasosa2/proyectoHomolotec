@@ -85,12 +85,12 @@
 {% block contenido %}
 <div class="row g-4">
 
-        <!-- MENÚ LATERAL -->
+        
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='inicio' %}
     </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
+    
     <div class="col-12 col-lg-9">
 
         {% if messages %}
@@ -108,7 +108,7 @@
             </p>
         </div>
 
-        <!-- 3 TARJETAS DE MÉTRICAS -->
+        
         <div class="row g-3 mb-4 text-start">
             <div class="col-12 col-md-4">
                 <div class="card-metrica shadow-sm">
@@ -141,7 +141,7 @@
             </div>
         </div>
 
-        <!-- TABLA: SOLICITUDES ASIGNADAS -->
+        
         <div class="card-homolotec shadow-sm p-4 text-start mb-4">
             <div class="mb-3">
                 <h5 class="fw-bold text-dark mb-1">Solicitudes asignadas</h5>
@@ -188,7 +188,7 @@
             </div>
         </div>
 
-        <!-- CARTEL DE AVISO SI HAY CORRECCIONES PENDIENTES -->
+        
         {% if cant_para_corregir > 0 %}
             <div class="card-homolotec shadow-sm p-4 text-start d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="background-color: #fefce8; border-color: #fef08a;">
                 <div>

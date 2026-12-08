@@ -46,12 +46,12 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- COLUMNA IZQUIERDA: MENÚ LATERAL -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='nueva' %}
     </div>
 
-    <!-- COLUMNA DERECHA: FORMULARIO -->
+    
     <div class="col-12 col-lg-9">
 
         <div class="mb-4 text-start">
@@ -71,7 +71,7 @@
             <form method="POST" action="{% url 'nueva_solicitud' %}" enctype="multipart/form-data">
                 {% csrf_token %}
 
-                <!-- SECCIÓN 1: DATOS DE ORIGEN -->
+                
                 <h5 class="fw-bold text-dark mb-3">1. Datos de origen</h5>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
@@ -86,7 +86,7 @@
 
                 <hr class="my-4 text-muted opacity-25">
 
-                <!-- SECCIÓN 2: MATERIAS A HOMOLOGAR -->
+                
                 <h5 class="fw-bold text-dark mb-3">2. Materias a homologar</h5>
                 <div id="contenedor-materias">
                     <div class="row g-3 mb-3 fila-materia">
@@ -102,14 +102,14 @@
                     </div>
                 </div>
 
-                <!-- Botón para agregar más materias -->
+                
                 <button type="button" id="btn-agregar-materia" class="btn text-decoration-none fw-bold p-0 mb-4" style="color: #107c72; font-size: 0.9rem;">
                     + AGREGAR
                 </button>
 
                 <hr class="my-4 text-muted opacity-25">
 
-                <!-- SECCIÓN 3: DOCUMENTACIÓN DIGITAL ADJUNTA (PDF) -->
+                
                 <h5 class="fw-bold text-dark mb-1">3. Documentación digital adjunta</h5>
                 <p class="text-muted mb-3" style="font-size: 0.85rem;">Adjuntá los documentos requeridos en formato PDF (máx. 10MB).</p>
 
@@ -129,14 +129,14 @@
                 <hr class="my-4 text-muted opacity-25">
 
 
-                <!-- SECCIÓN 4: INFORMACIÓN ADICIONAL -->
+                
                 <h5 class="fw-bold text-dark mb-3">3. Información adicional</h5>
                 <div class="mb-4">
                     <label class="form-label">Observaciones</label>
                     <textarea name="observaciones" rows="3" class="form-control" placeholder="Agregá información que pueda ser útil para el trámite"></textarea>
                 </div>
 
-                <!-- BOTONES DE ACCIÓN -->
+                
                 <div class="d-flex justify-content-end align-items-center gap-3 pt-2">
                     <a href="{% url 'panel_alumno' %}" class="btn text-secondary fw-semibold text-decoration-none">
                         CANCELAR
@@ -156,7 +156,7 @@
 
 {% block extra_js %}
 <script>
-    // Script sencillo para duplicar la fila de materias al hacer clic en "+ AGREGAR"
+    
     document.getElementById('btn-agregar-materia').addEventListener('click', () => {
         const contenedor = document.getElementById('contenedor-materias');
         const primeraFila = document.querySelector('.fila-materia');

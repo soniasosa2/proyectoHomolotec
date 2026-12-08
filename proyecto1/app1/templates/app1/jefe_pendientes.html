@@ -65,12 +65,12 @@
 {% block contenido %}
 <div class="row g-4">
 
-    <!-- COLUMNA IZQUIERDA: MENÚ JEFE DE CARRERA -->
+    
     <div class="col-12 col-lg-3">
         {% include 'app1/_sidebar.html' with activo='pendientes' %}
     </div>
 
-    <!-- COLUMNA DERECHA: SOLICITUDES PENDIENTES (PANTALLA 9 A / CU004) -->
+    
     <div class="col-12 col-lg-9">
 
         {% if messages %}
@@ -88,7 +88,7 @@
             </p>
         </div>
 
-        <!-- Buscador y Filtros -->
+        
         <div class="card-homolotec shadow-sm p-4 mb-4 text-start">
             <form method="GET" action="{% url 'jefe_pendientes' %}">
                 <div class="row g-3 align-items-end">
@@ -118,7 +118,7 @@
             </form>
         </div>
 
-        <!-- Tabla: Pendientes de asignación -->
+        
         <div class="card-homolotec shadow-sm p-4 text-start">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold text-dark mb-0">Pendientes de asignación</h5>
